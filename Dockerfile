@@ -8,7 +8,7 @@
 # Cross-platform build (requires buildx):
 #   docker buildx build --platform linux/amd64,linux/arm64 -t rebecapy .
 
-FROM --platform=$TARGETPLATFORM python:3.12-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
