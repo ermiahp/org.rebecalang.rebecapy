@@ -6,18 +6,19 @@ CONTAINER_WORK="/work"
 
 usage() {
     cat <<EOF
-Usage: $(basename "$0") [options] <file.rebeca>
+Usage: $(basename "$0") [options] [file.rebeca]
 
 Run a Rebeca program using Docker.
+If no file is given, runs the default helloworld sample.
 
 Options:
   -b, --build    Rebuild the Docker image before running
   -h, --help     Show this help message
 
 Examples:
+  $(basename "$0")                                          # run helloworld
   $(basename "$0") myfile.rebeca
   $(basename "$0") --build samples/basics/helloworld.rebeca
-  $(basename "$0") /absolute/path/to/file.rebeca
 EOF
     exit 0
 }
@@ -47,20 +48,20 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-if [[ $# -eq 0 ]]; then
-    echo "Error: no input file specified." >&2
-    echo ""
-    usage
-fi
-
-INPUT_FILE="$1"
-shift
-
 if [[ "$BUILD" == true ]]; then
     build_image
 else
     ensure_image
 fi
+
+# No file given — run default helloworld
+if [[ $# -eq 0 ]]; then
+    docker run --rm "$IMAGE_NAME"
+    exit 0
+fi
+
+INPUT_FILE="$1"
+shift
 
 # Resolve to absolute path
 if [[ ! "$INPUT_FILE" = /* ]]; then

@@ -21,35 +21,47 @@ Note that the package is pre-release and experimental. Your feedback on improvem
 
 ## Docker
 
-The easiest way to run Rebeca programs with Docker is using the wrapper script:
+### Quick Start (Wrapper Script)
+
+The easiest way to run Rebeca programs with Docker:
 
 ```bash
-./rebeca.sh myfile.rebeca
+./rebeca.sh                         # run helloworld
+./rebeca.sh myfile.rebeca           # run your own file
 ./rebeca.sh --build myfile.rebeca   # rebuild image before running
 ./rebeca.sh --help                  # show all options
 ```
 
 The script auto-builds the image on first use and handles file mounting automatically.
 
-### Manual Docker commands
+### Build
 
 ```bash
-# Build
+# Standard build (uses host architecture)
 docker build -t rebecapy .
 
-# Run bundled samples
+# Cross-platform build (requires buildx)
+docker buildx build --platform linux/amd64,linux/arm64 -t rebecapy .
+```
+
+### Run
+
+```bash
+# Hello World!
 docker run rebecapy
+
+# Run another bundled sample
 docker run rebecapy samples/basics/list.rebeca
 
 # Run your own file
 docker run --rm -v $(pwd):/work:ro rebecapy /work/myfile.rebeca
 
-# Using Docker Compose
-docker compose run rebecapy samples/basics/helloworld.rebeca
+# Or using Docker Compose
+docker compose run rebecapy
+docker compose run rebecapy /work/myfile.rebeca
 ```
 
 > The image supports both ARM64 (Apple Silicon) and AMD64 (Intel) architectures.
-> For cross-platform builds: `docker buildx build --platform linux/amd64,linux/arm64 -t rebecapy .`
 
 ## Project Structure
 
