@@ -1,0 +1,5 @@
+services:
+  rebecapy:
+    build: .
+    volumes:
+      - ./samples:/app/samples
